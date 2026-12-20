@@ -1,6 +1,7 @@
 pub mod env;
 pub mod escape;
 pub mod path;
+pub mod process;
 pub mod serde;
 pub mod statusline;
 #[cfg(windows)]
@@ -398,6 +399,10 @@ Default target: x86_64-apple-macosx\n",
         "dummy_command" => Some(CommandOutput {
             stdout: String::from("stdout ok!\n"),
             stderr: String::from("stderr ok!\n"),
+        }),
+        "elixir --short-version" => Some(CommandOutput {
+            stdout: String::from("1.10\n"),
+            stderr: String::default(),
         }),
         "elixir --version" => Some(CommandOutput {
             stdout: String::from(

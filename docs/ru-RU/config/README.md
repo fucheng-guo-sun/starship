@@ -1393,16 +1393,16 @@ By default the module will be shown if any of the following conditions are met:
 
 ### Опции
 
-| Параметр            | По умолчанию                                                | Описание                                                                                                      |
-| ------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `format`            | `'via [$symbol($version \(OTP $otp_version\) )]($style)'` | The format for the module elixir.                                                             |
-| `version_format`    | `'v${raw}'`                                                 | The version format. Available vars are `raw`, `major`, `minor`, & `patch` |
-| `symbol`            | `'💧 '`                                                     | Символ, используемый перед отображением версии Elixir/Erlang.                                 |
-| `detect_extensions` | `[]`                                                        | Which extensions should trigger this module.                                                  |
-| `detect_files`      | `['mix.exs']`                                               | Which filenames should trigger this module.                                                   |
-| `detect_folders`    | `[]`                                                        | Which folders should trigger this module.                                                     |
-| `style`             | `'bold purple'`                                             | Стиль модуля.                                                                                 |
-| `disabled`          | `false`                                                     | Отключает модуль `elixir`.                                                                    |
+| Параметр            | По умолчанию                         | Описание                                                                                                      |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `format`            | `'via [$symbol($version )]($style)'` | The format for the module elixir.                                                             |
+| `version_format`    | `'v${raw}'`                          | The version format. Available vars are `raw`, `major`, `minor`, & `patch` |
+| `symbol`            | `'💧 '`                              | Символ, используемый перед отображением версии Elixir/Erlang.                                 |
+| `detect_extensions` | `[]`                                 | Which extensions should trigger this module.                                                  |
+| `detect_files`      | `['mix.exs']`                        | Which filenames should trigger this module.                                                   |
+| `detect_folders`    | `[]`                                 | Which folders should trigger this module.                                                     |
+| `style`             | `'bold purple'`                      | Стиль модуля.                                                                                 |
+| `disabled`          | `false`                              | Отключает модуль `elixir`.                                                                    |
 
 ### Переменные
 
@@ -1491,15 +1491,16 @@ The `env_var` module displays the current value of a selected environment variab
 
 ### Опции
 
-| Параметр       | По умолчанию                          | Описание                                                                                     |
-| -------------- | ------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `symbol`       | `""`                                  | Символ, используемый перед отображением значения переменной.                 |
-| `переменная`   |                                       | Отображаемая переменная окружения.                                           |
-| `по умолчанию` |                                       | Значение отображаемое, когда выбранная переменная не определена.             |
-| `format`       | `"with [$symbol$env_value]($style) "` | Формат модуля.                                                               |
-| `описание`     | `"<env_var module>"`                  | The description of the module that is shown when running `starship explain`. |
-| `disabled`     | `false`                               | Отключает модуль `env_var`.                                                  |
-| `style`        | `"black bold dimmed"`                 | Стиль модуля.                                                                |
+| Параметр           | По умолчанию                          | Описание                                                                                                    |
+| ------------------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `symbol`           | `""`                                  | Символ, используемый перед отображением значения переменной.                                |
+| `переменная`       |                                       | Отображаемая переменная окружения.                                                          |
+| `по умолчанию`     |                                       | Значение отображаемое, когда выбранная переменная не определена.                            |
+| `format`           | `"with [$symbol$env_value]($style) "` | Формат модуля.                                                                              |
+| `описание`         | `"<env_var module>"`                  | The description of the module that is shown when running `starship explain`.                |
+| `disabled`         | `false`                               | Отключает модуль `env_var`.                                                                 |
+| `style`            | `"black bold dimmed"`                 | Стиль модуля.                                                                               |
+| `unsafe_no_escape` | `false`                               | When set, the variable value is printed unescaped, so shell prompt codes in it take effect. |
 
 ### Переменные
 
@@ -3828,7 +3829,7 @@ Arch = "Arch is the best! "
 - [**npm**](https://docs.npmjs.com/cli/commands/npm) – The `npm` package version is extracted from the `package.json` present in the current directory
 - [**JSR**](https://jsr.io/) – The `jsr` package version is extracted from the `jsr.json`/`jsr.jsonc` or `deno.json`/`deno.jsonc` present in the current directory
 - [**Cargo**](https://doc.rust-lang.org/cargo/) – The `cargo` package version is extracted from the `Cargo.toml` present in the current directory
-- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory with the `nimble dump` command
+- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory
 - [**Poetry**](https://python-poetry.org/) – The `poetry` package version is extracted from the `pyproject.toml` present in the current directory
 - [**Python**](https://www.python.org) - The `python` package version is extracted from a [PEP 621](https://peps.python.org/pep-0621/) compliant `pyproject.toml` or a `setup.cfg` present in the current directory
 - [**Composer**](https://getcomposer.org/) – The `composer` package version is extracted from the `composer.json` present in the current directory

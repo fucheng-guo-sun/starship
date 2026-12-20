@@ -1401,16 +1401,16 @@ heuristic = false
 
 ### Параметри
 
-| Параметр            | Стандартно                                                  | Опис                                                                              |
-| ------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `format`            | `'via [$symbol($version \(OTP $otp_version\) )]($style)'` | Формат модуля.                                                    |
-| `version_format`    | `'v${raw}'`                                                 | Формат версії. Доступні змінні `raw`, `major`, `minor` та `patch` |
-| `symbol`            | `'💧 '`                                                     | Символ, який знаходиться перед версією Elixir/Erlang.             |
-| `detect_extensions` | `[]`                                                        | Які розширення повинні запускати цей модуль.                      |
-| `detect_files`      | `['mix.exs']`                                               | Які імена файлів мають запускати цей модуль.                      |
-| `detect_folders`    | `[]`                                                        | В яких теках цей модуль має запускатись.                          |
-| `style`             | `'bold purple'`                                             | Стиль модуля.                                                     |
-| `disabled`          | `false`                                                     | Вимикає модуль `elixir`.                                          |
+| Параметр            | Стандартно                           | Опис                                                                              |
+| ------------------- | ------------------------------------ | --------------------------------------------------------------------------------- |
+| `format`            | `'via [$symbol($version )]($style)'` | Формат модуля.                                                    |
+| `version_format`    | `'v${raw}'`                          | Формат версії. Доступні змінні `raw`, `major`, `minor` та `patch` |
+| `symbol`            | `'💧 '`                              | Символ, який знаходиться перед версією Elixir/Erlang.             |
+| `detect_extensions` | `[]`                                 | Які розширення повинні запускати цей модуль.                      |
+| `detect_files`      | `['mix.exs']`                        | Які імена файлів мають запускати цей модуль.                      |
+| `detect_folders`    | `[]`                                 | В яких теках цей модуль має запускатись.                          |
+| `style`             | `'bold purple'`                      | Стиль модуля.                                                     |
+| `disabled`          | `false`                              | Вимикає модуль `elixir`.                                          |
 
 ### Змінні
 
@@ -1501,15 +1501,16 @@ format = 'via [ $version](cyan bold) '
 
 ### Параметри
 
-| Параметр     | Стандартно                            | Опис                                                                                    |
-| ------------ | ------------------------------------- | --------------------------------------------------------------------------------------- |
-| `symbol`     | `""`                                  | Символ, який знаходиться перед значенням variable.                      |
-| `змінна`     |                                       | Змінна середовища для показу.                                           |
-| `стандартно` |                                       | Стандартне значення буде показане, якщо змінні для показу не визначені. |
-| `format`     | `"with [$symbol$env_value]($style) "` | Формат модуля.                                                          |
-| `опис`       | `"<env_var module>"`                  | Опис модуля, який показується під час запуску `starship explain`.       |
-| `disabled`   | `false`                               | Вимикає модуль `env_var`.                                               |
-| `style`      | `"black bold dimmed"`                 | Стиль модуля.                                                           |
+| Параметр           | Стандартно                            | Опис                                                                                                        |
+| ------------------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `symbol`           | `""`                                  | Символ, який знаходиться перед значенням variable.                                          |
+| `змінна`           |                                       | Змінна середовища для показу.                                                               |
+| `стандартно`       |                                       | Стандартне значення буде показане, якщо змінні для показу не визначені.                     |
+| `format`           | `"with [$symbol$env_value]($style) "` | Формат модуля.                                                                              |
+| `опис`             | `"<env_var module>"`                  | Опис модуля, який показується під час запуску `starship explain`.                           |
+| `disabled`         | `false`                               | Вимикає модуль `env_var`.                                                                   |
+| `style`            | `"black bold dimmed"`                 | Стиль модуля.                                                                               |
+| `unsafe_no_escape` | `false`                               | When set, the variable value is printed unescaped, so shell prompt codes in it take effect. |
 
 ### Змінні
 
@@ -3852,7 +3853,7 @@ Arch = "Arch is the best! "
 - [**npm**](https://docs.npmjs.com/cli/commands/npm) — версія пакунка `npm` отримується з `package.json` з поточної теки
 - [**JSR**](https://jsr.io/) — версія пакунка `jsr` отримана з файлів `jsr.json`/`jsr.jsonc` чи `deno.json`/`deno.jsonc` у поточній теці
 - [**Cargo**](https://doc.rust-lang.org/cargo/) — версія пакунка `cargo` отримується з `Cargo.toml` з поточної теки
-- [**Nimble**](https://github.com/nim-lang/nimble) — версія пакунка `nimble` з файлу `*.nimble` з поточної теки, отримана командою `nimble dump`
+- [**Nimble**](https://github.com/nim-lang/nimble) - The `nimble` package version is extracted from the `*.nimble` file present in the current directory
 - [**Poetry**](https://python-poetry.org/) — версія пакунка  `poetry` отримується з `pyproject.toml` з поточної теки
 - [**Python**](https://www.python.org) — версія пакунка `python` отримана із [PEP 621](https://peps.python.org/pep-0621/) сумісних файлів `pyproject.toml` чи `setup.cfg` у поточній теці
 - [**Composer**](https://getcomposer.org/) — версія пакунка `composer` отримується з `composer.json` з поточної теки
