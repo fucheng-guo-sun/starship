@@ -898,12 +898,38 @@ vimcmd_symbol = '[V](bold green) '
 | ---------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `min_time`             | `2_000`                       | Найменший час виконання для показу (в мілісекундах).                                                                                                                                                |
 | `show_milliseconds`    | `false`                       | Показувати мілісекунди на додачу для секунд.                                                                                                                                                                           |
+| `duration_format`      | `'default'`                   | Duration rendering preset (`'default'`, `'legacy'`, `'clock'`) or a `[cmd_duration.duration_format]` table exposing `jiff`'s friendly formatter options.                                            |
 | `format`               | `'took [$duration]($style) '` | Формат модуля.                                                                                                                                                                                                         |
 | `style`                | `'bold yellow'`               | Стиль модуля.                                                                                                                                                                                                          |
 | `disabled`             | `false`                       | Вимикає модуль `cmd_duration`.                                                                                                                                                                                         |
 | `show_notifications`   | `false`                       | Показувати сповіщення на робочому столі після закінчення команди.                                                                                                                                                      |
 | `min_time_to_notify`   | `45_000`                      | Найменший час виконання для сповіщення (в мілісекундах).                                                                                                                                            |
 | `notification_timeout` |                               | Тривалість показу сповіщення (у мілісекундах). Якщо не налаштовано, час очікування сповіщень визначатиметься демоном. Не всі демони сповіщень підтримують цю опцію. |
+
+#### `duration_format` Presets
+
+- `'default'`: Compact `jiff` friendly format with no spaces and zero-valued units omitted (e.g. `1m30s`, `1d`, `10s500ms`).
+- `'legacy'`: Legacy Starship format that keeps intermediate and trailing zero units (e.g. `1d0h0m0s`, `10s0ms`).
+- `'clock'`: Adaptive clock format: `MM:SS` under 1 hour (e.g. `01:30`), `HH:MM:SS` at 1 hour or more (e.g. `02:48:30`), with `.mmm` appended when `show_milliseconds = true`.
+
+#### `[cmd_duration.duration_format]` Options
+
+Instead of a preset name, `duration_format` can be a table exposing `jiff::fmt::friendly::SpanPrinter` and `jiff::SpanRound` options:
+
+| Параметр                 | Стандартно      | Опис                                                                                                                                                                                                                                                 |
+| ------------------------ | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `designator`             | `'compact'`     | Unit label style: `'verbose'`, `'short'`, `'compact'`, or `'human_time'`.                                                                                                                                            |
+| `spacing`                | `'none'`        | Whitespace between units and designators: `'none'`, `'between_units'`, or `'between_units_and_designators'`.                                                                                                         |
+| `direction`              | `'auto'`        | Sign/direction formatting: `'auto'`, `'sign'`, `'force_sign'`, or `'suffix'`.                                                                                                                                        |
+| `comma_after_designator` | `false`         | Print a comma after each unit designator.                                                                                                                                                                                            |
+| `hours_minutes_seconds`  | `false`         | Format hours, minutes, and seconds in `HH:MM:SS` style.                                                                                                                                                                              |
+| `fractional`             |                 | Render a unit fractionally: `'hour'`, `'minute'`, `'second'`, `'millisecond'`, or `'microsecond'`.                                                                                                                   |
+| `precision`              |                 | Fixed number of fractional digits (`0`–`9`) when `fractional` or `hours_minutes_seconds` is enabled.                                                                                                              |
+| `padding`                |                 | Minimum digit width for unit values (zero-padded).                                                                                                                                                                |
+| `zero_unit`              |                 | Unit to display when the duration is zero: `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'`, or `'millisecond'`. Defaults to `smallest_unit` / `show_milliseconds`.                               |
+| `largest_unit`           | `'day'`         | Largest unit to balance durations into: `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'`, or `'millisecond'`.                                                                                                     |
+| `smallest_unit`          |                 | Smallest unit to round to: `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'`, or `'millisecond'`. Defaults to `'millisecond'` if `show_milliseconds` or `fractional` is set, otherwise `'second'`. |
+| `round_mode`             | `'half_expand'` | Rounding mode: `'trunc'`, `'ceil'`, `'floor'`, `'expand'`, `'half_ceil'`, `'half_floor'`, `'half_trunc'`, `'half_expand'`, or `'half_even'`.                                                                         |
 
 ### Змінні
 
@@ -922,6 +948,20 @@ vimcmd_symbol = '[V](bold green) '
 [cmd_duration]
 min_time = 500
 format = 'underwent [$duration](bold yellow)'
+duration_format = 'clock'
+```
+
+```toml
+# ~/.config/starship.toml
+
+[cmd_duration]
+min_time = 500
+
+[cmd_duration.duration_format]
+designator = 'short'
+spacing = 'between_units'
+fractional = 'second'
+precision = 2
 ```
 
 ## Conda
@@ -3126,11 +3166,11 @@ format = 'via [🌕 $version](bold blue) '
 
 ### Змінні
 
-| Змінна  | Приклад  | Опис                                     |
-| ------- | -------- | ---------------------------------------- |
-| version | `v3.2.0` | Версія `maven`                           |
-| symbol  |          | Віддзеркалює значення параметра `symbol` |
-| style\* |          | Віддзеркалює значення параметра `style`  |
+| Змінна  | Приклад  | Опис                                    |
+| ------- | -------- | --------------------------------------- |
+| version | `v3.2.0` | Версія `maven`                          |
+| symbol  |          | Віддзеркалює значення параметра `style` |
+| style\* |          | Віддзеркалює значення параметра `style` |
 
 \*: Ця змінна може бути використана лише як частина стилю рядка
 
@@ -3624,7 +3664,7 @@ format = 'via [🐪 $version]($style) '
 | ------------------- | ------------------------------------ | ------------------------------------------------------------ |
 | `format`            | `'via [$symbol($version )]($style)'` | Формат модуля.                               |
 | `show_commit`       | `false`                              | Показує коміт як частину версії.             |
-| `symbol`            | `'Ø '`                               | Символ, який знаходиться перед версією Odin. |
+| `символ`            | `'Ø '`                               | Символ, який знаходиться перед версією Odin. |
 | `style`             | `'bold bright-blue'`                 | Стиль модуля.                                |
 | `disabled`          | `false`                              | Вимикає модуль `odin`.                       |
 | `detect_extensions` | `['odin']`                           | Які розширення повинні запускати цей модуль. |
@@ -3633,11 +3673,11 @@ format = 'via [🐪 $version]($style) '
 
 ### Змінні
 
-| Змінна  | Приклад       | Опис                                     |
-| ------- | ------------- | ---------------------------------------- |
-| version | `dev-2024-03` | Версія `odin`                            |
-| symbol  |               | Віддзеркалює значення параметра `symbol` |
-| style\* |               | Віддзеркалює значення параметра `style`  |
+| Змінна  | Приклад       | Опис                                    |
+| ------- | ------------- | --------------------------------------- |
+| version | `dev-2024-03` | Версія `odin`                           |
+| symbol  |               | Віддзеркалює значення параметра `style` |
+| style\* |               | Віддзеркалює значення параметра `style` |
 
 \*: Ця змінна може бути використана лише як частина стилю рядка
 
@@ -3995,7 +4035,7 @@ format = 'via [🔹 $version](147 bold) '
 
 ### Параметри
 
-| Параметр            | Стандартно                        | Опис                                                                                        |
+| Змінна              | Приклад                           | Опис                                                                                        |
 | ------------------- | --------------------------------- | ------------------------------------------------------------------------------------------- |
 | `symbol`            | `' '`                            | Символ, що використовується перед каналом pijul у вашій поточній теці.      |
 | `style`             | `'bold purple'`                   | Стиль модуля.                                                               |
@@ -4284,7 +4324,7 @@ detect_extensions = []
 - Поточна тека містить файли з розширенням `.Rmd`.
 - Поточна тека містить файли з розширенням `.Rproj`.
 - Поточна тека містить файл з розширенням`.Rsx`.
-- Поточна тека містить файл `.Rprofile`
+- The current directory contains a `DESCRIPTION` file
 - Поточна тека містить теку `.Rproj.user`
 
 ### Змінні
@@ -4296,7 +4336,7 @@ detect_extensions = []
 | `symbol`            | `'📐'`                               | Віддзеркалює значення параметра `style`                                           |
 | `style`             | `'blue bold'`                        | Стиль модуля.                                                     |
 | `detect_extensions` | `['R', 'Rd', 'Rmd', 'Rproj', 'Rsx']` | Які розширення повинні запускати цей модуль                                       |
-| `detect_files`      | `['.Rprofile']`                      | Назви файлів, які активують модуль                                                |
+| `detect_files`      | `['DESCRIPTION']`                    | Назви файлів, які активують модуль                                                |
 | `detect_folders`    | `['.Rproj.user']`                    | Назви тек, що активують модуль                                                    |
 | `disabled`          | `false`                              | Вимикає модуль `r`.                                               |
 
@@ -4327,7 +4367,7 @@ format = 'with [📐 $version](blue bold) '
 
 ### Змінні
 
-| Змінна              | Приклад                                          | Опис                                                                              |
+| Змінна              | Стандартно                                       | Опис                                                                              |
 | ------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------- |
 | `format`            | `'via [$symbol($version-$vm_version )]($style)'` | Версія `raku`                                                                     |
 | `version_format`    | `'${raw}'`                                       | Формат версії. Доступні змінні `raw`, `major`, `minor` та `patch` |
@@ -4409,7 +4449,7 @@ Starship отримує поточну версію Ruby командою `ruby 
 
 ### Змінні
 
-| Змінна              | Стандартно                           | Опис                                                                              |
+| Змінна              | Приклад                              | Опис                                                                              |
 | ------------------- | ------------------------------------ | --------------------------------------------------------------------------------- |
 | `format`            | `'via [$symbol($version )]($style)'` | Версія `scala`                                                                    |
 | `version_format`    | `'v${raw}'`                          | Формат версії. Доступні змінні `raw`, `major`, `minor` та `patch` |
@@ -4741,11 +4781,11 @@ format = '[📦 \[$env\]]($style) '
 
 ### Змінні
 
-| Змінна              | Приклад                             | Опис                                                                              |
+| Параметр            | Стандартно                          | Опис                                                                              |
 | ------------------- | ----------------------------------- | --------------------------------------------------------------------------------- |
 | `format`            | `'via [$symbol($version)]($style)'` | Формат модуля.                                                    |
 | `version_format`    | `'v${major}.${minor}.${patch}'`     | Формат версії. Доступні змінні `raw`, `major`, `minor` та `patch` |
-| `symbol`            | `'S '`                              | Віддзеркалює значення параметра `style`                                           |
+| `символ`            | `'S '`                              | Віддзеркалює значення параметра `style`                                           |
 | `compiler`          | `['solc']`                          | Стандартний компілятор Solidity.                                  |
 | `detect_extensions` | `['sol']`                           | Які розширення повинні запускати цей модуль.                      |
 | `detect_files`      | `[]`                                | Які імена файлів мають запускати цей модуль.                      |
@@ -5133,7 +5173,7 @@ utc_time_offset = 'Europe/Berlin'
 | `disabled`        | `false`                 | Вимикає модуль `username`.                                 |
 | `aliases`         | `{}`                    | Переводить системні імена користувачів у щось інше.        |
 
-### Власні команди
+### Змінні
 
 | Змінна  | Приклад      | Опис                                                                                                                |
 | ------- | ------------ | ------------------------------------------------------------------------------------------------------------------- |
@@ -5176,7 +5216,7 @@ aliases = { "corpuser034g" = "matchai" }
 | `style`             | `'cyan bold'`                        | Стиль модуля.                                                     |
 | `disabled`          | `false`                              | Вимикає модуль `vagrant`.                                         |
 
-### Змінні
+### Власні команди
 
 | Змінна  | Приклад          | Опис                                    |
 | ------- | ---------------- | --------------------------------------- |
