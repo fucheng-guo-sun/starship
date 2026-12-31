@@ -1,4 +1,4 @@
-# Custom commands
+# Özel komutlar
 
 The `custom` modules show the output of some arbitrary commands.
 
